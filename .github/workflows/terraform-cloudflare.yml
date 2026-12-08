@@ -59,7 +59,12 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
+  # The binary's SHA256 is pinned, not just HashiCorp's signature checked, so a
+  # release re-signed with a stolen key (HCSEC-2026-64) can't reach CI. When
+  # upgrading, take the linux_amd64 line from the release's SHA256SUMS after
+  # checking its signature.
   TF_VERSION: 1.16.4
+  TF_SHA256: dc94af0eef1147718ad7c8daea792ed199e3e0492eec180d0adafa2a65a879df
   TF_IN_AUTOMATION: "true"
   TF_INPUT: "false"
   AWS_REGION: us-east-2
@@ -174,10 +179,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
-        with:
-          terraform_version: ${{ env.TF_VERSION }}
-          terraform_wrapper: false
+      - name: Install Terraform
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          f="terraform_${TF_VERSION}_linux_amd64.zip"
+          curl -sfLO "https://releases.hashicorp.com/terraform/${TF_VERSION}/$f"
+          echo "$TF_SHA256  $f" | sha256sum -c -
+          unzip -q "$f" terraform -d terraform-bin
+          echo "$RUNNER_TEMP/terraform-bin" >> "$GITHUB_PATH"
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_TERRAFORM_CLOUDFLARE_PLAN }}
@@ -394,10 +404,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
-        with:
-          terraform_version: ${{ env.TF_VERSION }}
-          terraform_wrapper: false
+      - name: Install Terraform
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          f="terraform_${TF_VERSION}_linux_amd64.zip"
+          curl -sfLO "https://releases.hashicorp.com/terraform/${TF_VERSION}/$f"
+          echo "$TF_SHA256  $f" | sha256sum -c -
+          unzip -q "$f" terraform -d terraform-bin
+          echo "$RUNNER_TEMP/terraform-bin" >> "$GITHUB_PATH"
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_TERRAFORM_CLOUDFLARE_APPLY }}
