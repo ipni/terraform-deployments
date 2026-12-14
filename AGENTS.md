@@ -15,6 +15,9 @@ Terraform for IPNI infrastructure:
   with the Cloudflare stacks, from the same workflow.
 - `bootstrap/`: the S3 state bucket and the IAM roles CI assumes. Applied by
   hand by humans with IAM rights, never by CI.
+- `aws/content-backup/`: the S3 bucket and IAM user for the content
+  cluster's backup (ipni/workers). Applied by hand like `bootstrap/`, never
+  by CI.
 
 The repo is **public**, and the Cloudflare account is shared with other IPFS
 services (ipfs.io, dweb.link, trustless-gateway.link, ...).
