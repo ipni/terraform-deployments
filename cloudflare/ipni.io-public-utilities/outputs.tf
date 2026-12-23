@@ -13,6 +13,11 @@ output "cidstats_subdomain" {
   value       = cloudflare_pages_project.cidstats.subdomain
 }
 
+output "carmirror_bucket" {
+  description = "R2 bucket of the indexers' CAR mirror."
+  value       = cloudflare_r2_bucket.carmirror.name
+}
+
 output "name_servers" {
   description = "Nameservers Cloudflare assigned to the zone in this account."
   value       = cloudflare_zone.ipni_io.name_servers

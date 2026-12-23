@@ -1,5 +1,5 @@
 # Every DNS record of ipni.io, mirrored from the zone in Alex@ipfs.io's Account
-# before the move.
+# before the move, except carmirror.ipni.io's, which R2 manages (carmirror.tf).
 
 locals {
   # Which hostnames exist and how they are served is public; their addresses

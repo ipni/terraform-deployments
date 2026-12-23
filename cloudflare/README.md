@@ -9,7 +9,7 @@ Terraform for IPNI-owned config in the shared Cloudflare account
 | `inbrowser.dev/` | Staging Service Worker Gateway zone |
 | `load-balancing/` | Account-level load balancer pools and health monitors used by both zones |
 | `notifications/` | Cloudflare Notifications (alerts) for the gateway, sent to Slack and email |
-| `ipni.io-public-utilities/` | The `ipni.io` zone in *IPFS Public Utilities*, moved from *Alex@ipfs.io's Account*: the zone, every DNS record (including the IPNI monitoring hostnames, see [ipni/infra](https://github.com/ipni/infra) `docs/03-monitoring.md`), its Origin and Configuration Rules and changed settings, and the `ipni-cidstats` Pages project (the `cidstats` site) |
+| `ipni.io-public-utilities/` | The `ipni.io` zone in *IPFS Public Utilities*, moved from *Alex@ipfs.io's Account*: the zone, every DNS record (including the IPNI monitoring hostnames, see [ipni/infra](https://github.com/ipni/infra) `docs/03-monitoring.md`), its Origin and Configuration Rules and changed settings, the `ipni-cidstats` Pages project (the `cidstats` site), and the indexers' CAR mirror: the `ipni-carmirror` R2 bucket, public on `carmirror.ipni.io` |
 | `cid.contact-public-utilities/` | The `cid.contact` zone in *IPFS Public Utilities*, where it is moving from *Alex@ipfs.io's Account*: the zone, every DNS record, its changed settings, and the `filecoin-redirect` Pages project (as `ipni-filecoin-redirect`; its custom domains move at the cutover, see `pages.tf`), mirrored from the old account. Pending until the nameservers at Squarespace change; until then, change a record in both places |
 | `modules/swg-zone/` | Shared zone config: DNS, zone settings, rulesets, load balancers, Pages custom domain, health check |
 | `scripts/export.sh` | Read-only export of a live zone into `scripts/generated/` (git-ignored) |
@@ -277,8 +277,8 @@ must still match. A direct push to `main` applies nothing.
    *IPFS Public Utilities* account and the `inbrowser.link` / `inbrowser.dev` /
    `ipni.io` / `cid.contact` zones:
    - read-only for plans: Account Load Balancing: Monitors and Pools, Notifications,
-     Cloudflare Pages; Zone, DNS, Load Balancers, Health Checks, Zone Settings,
-     Zone WAF, Cache Rules, Config Rules, Origin Rules, SSL and Certificates: **Read**
+     Cloudflare Pages, Workers R2 Storage; Zone, DNS, Load Balancers, Health Checks,
+     Zone Settings, Zone WAF, Cache Rules, Config Rules, Origin Rules, SSL and Certificates: **Read**
    - the same permissions with **Edit** for applies
 3. **Repository settings** (Settings → Secrets and variables → Actions):
    - secrets `AWS_ROLE_TERRAFORM_CLOUDFLARE_PLAN` and
