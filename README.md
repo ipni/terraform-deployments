@@ -11,9 +11,9 @@ Terraform for infrastructure run by the IPNI team.
 
 Changes go through pull requests, and you don't need any credentials: CI
 posts the plan on the PR, and merging it (yourself, or with auto-merge once
-the checks pass) applies it and posts the result to Slack #ipni-alerts. Don't
+the checks pass) applies it and posts the result to Slack #ipni-deployments. Don't
 change these resources in the Cloudflare dashboard: a nightly check reports
-any difference to #ipni-alerts. See
+any difference to #ipni-deployments. See
 [cloudflare/README.md](cloudflare/README.md#common-changes) for how to make
 common changes.
 

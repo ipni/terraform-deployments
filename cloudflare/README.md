@@ -27,12 +27,12 @@ Terraform for IPNI-owned config in the shared Cloudflare account
 
 **Don't change these zones, pools or alerts in the Cloudflare dashboard.**
 Everything managed here is labelled "Managed by Terraform" there. A dashboard
-edit is reported to #ipni-alerts by the nightly drift check and blocks the
+edit is reported to #ipni-deployments by the nightly drift check and blocks the
 next apply until it's synced into the code.
 
 **You don't need any credentials to make a change.** Edit the code on a branch,
 open a PR, read the plan CI posts on it, and merge (or turn on auto-merge).
-Merging applies it, and the result is posted to #ipni-alerts. See
+Merging applies it, and the result is posted to #ipni-deployments. See
 [Common changes](#common-changes) below.
 
 Planning locally is optional. Only ever run `plan` locally; the state is
@@ -114,7 +114,7 @@ has one (`local.managed_by`), so it's labelled in the dashboard too.
 
 ### When Cloudflare differs from the code (drift)
 
-You'll see it as a :warning: post in #ipni-alerts from the nightly check, or
+You'll see it as a :warning: post in #ipni-deployments from the nightly check, or
 as an apply that stopped after a merge. Someone changed Cloudflare outside
 this repo. Then either:
 
@@ -289,7 +289,9 @@ must still match. A direct push to `main` applies nothing.
      (`TakGN byo nymd`)
    - secrets `CLOUDFLARE_API_TOKEN_READ` (read-only token),
      `CLOUDFLARE_API_TOKEN` (edit token), `SWG_ALERTS_SLACK_WEBHOOK_URL`
-     (Slack incoming webhook), `RAINBOW_ORIGINS`, `SWG_ALERT_EMAILS`,
+     (Slack incoming webhook to #ipni-alerts, for the gateway alerts),
+     `DEPLOYMENTS_SLACK_WEBHOOK_URL` (Slack incoming webhook to
+     #ipni-deployments, for CI's apply and drift posts), `RAINBOW_ORIGINS`, `SWG_ALERT_EMAILS`,
      `IPNI_IO_ADDRESSES` and `CID_CONTACT_ADDRESSES` (one-line JSON; the last
      two are `{"<hostname>": ["<address>", ...]}` for every A record in
      `ipni.io-public-utilities/dns.tf` and `cid.contact-public-utilities/dns.tf`). Put every secret in the 1Password note too (see the

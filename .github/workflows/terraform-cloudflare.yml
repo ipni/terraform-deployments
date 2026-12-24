@@ -21,8 +21,8 @@
 # - Manual run (Actions tab): plan only. Merging is the only way to apply.
 # - Nightly: plan every stack; if anything differs from the code (someone
 #   changed Cloudflare or PagerDuty outside this repo) or the plan fails, post it to Slack
-#   #ipni-alerts. Silent when everything matches.
-# - Every merge that applies something, or fails to, is posted to #ipni-alerts.
+#   #ipni-deployments. Silent when everything matches.
+# - Every merge that applies something, or fails to, is posted to #ipni-deployments.
 #
 # State safety: every plan and apply holds the S3 state lock, so two runs (or a
 # run and a laptop) never write the same state at once; only main can assume
@@ -220,7 +220,7 @@ jobs:
           always() && github.event_name == 'schedule' &&
           (steps.plan.outcome == 'failure' || steps.plan.outputs.exitcode == '2')
         env:
-          SLACK_WEBHOOK_URL: ${{ secrets.SWG_ALERTS_SLACK_WEBHOOK_URL }}
+          SLACK_WEBHOOK_URL: ${{ secrets.DEPLOYMENTS_SLACK_WEBHOOK_URL }}
           STACK: ${{ matrix.stack }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           FAILED: ${{ steps.plan.outcome == 'failure' }}
@@ -492,12 +492,12 @@ jobs:
             echo "::endgroup::"
           done
 
-      # Posts what was applied, or that the apply failed, to #ipni-alerts.
+      # Posts what was applied, or that the apply failed, to #ipni-deployments.
       # Silent when the merge changed nothing.
       - name: Report to Slack
         if: always()
         env:
-          SLACK_WEBHOOK_URL: ${{ secrets.SWG_ALERTS_SLACK_WEBHOOK_URL }}
+          SLACK_WEBHOOK_URL: ${{ secrets.DEPLOYMENTS_SLACK_WEBHOOK_URL }}
           OUTCOME: ${{ job.status }}
           PR_NUMBER: ${{ steps.pr.outputs.number }}
           PR_TITLE: ${{ steps.pr.outputs.title }}
