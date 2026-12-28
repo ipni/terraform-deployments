@@ -11,13 +11,15 @@
 # "filecoin-redirect".
 #
 # In two steps, so direct. and fetch.cid.contact keep working:
-#   1. this project is created and builds from the repo, on
-#      ipni-filecoin-redirect.pages.dev (filecoin_redirect_cutover = false);
-#   2. once this zone is active (nameserver change at Squarespace), set
-#      filecoin_redirect_cutover to true: this adds both hostnames as its
-#      custom domains, then points the CNAMEs at it (dns.tf). If Cloudflare
-#      refuses a domain as in use, remove it from the old project first. Then
-#      delete the old project.
+#   1. this project was created and builds from the repo, on
+#      ipni-filecoin-redirect.pages.dev (#64);
+#   2. filecoin_redirect_cutover = true adds both hostnames as its custom
+#      domains, then points the CNAMEs at it (dns.tf). This zone must be
+#      active first (nameserver change at the registrar). If Cloudflare
+#      refuses a domain as in use, remove it from the old project first, but
+#      only once resolvers have dropped the old nameservers (about a day after
+#      the change): until then the old project still serves some visitors.
+#      Then delete the old project.
 
 locals {
   filecoin_redirect_cutover = true
