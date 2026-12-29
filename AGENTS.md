@@ -15,6 +15,9 @@ Terraform for IPNI infrastructure:
   with the Cloudflare stacks, from the same workflow.
 - `bootstrap/`: the S3 state bucket and the IAM roles CI assumes. Applied by
   hand by humans with IAM rights, never by CI.
+- `aws/content-backup/`: the S3 bucket and IAM user for the content
+  cluster's backup (ipni/workers). Applied by hand like `bootstrap/`, never
+  by CI.
 
 The repo is **public**, and the Cloudflare account is shared with other IPFS
 services (ipfs.io, dweb.link, trustless-gateway.link, ...).
@@ -114,7 +117,7 @@ terraform providers lock -platform=linux_amd64 -platform=linux_arm64 -platform=d
 In the PR description, say what the plan is expected to show, and explain any
 change you didn't intend (the PR template asks for it).
 
-Applies are posted to Slack #ipni-alerts, and a nightly scheduled plan posts
+Applies are posted to Slack #ipni-deployments, and a nightly scheduled plan posts
 any drift there. Give anything new a "Managed by Terraform" label in its
 description or comment (`local.managed_by`) so it's marked in the dashboard.
 
