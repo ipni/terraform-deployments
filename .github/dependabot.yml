@@ -14,6 +14,9 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # Paused for HCSEC-2026-64 (HashiCorp CI incident): no automated
+      # HashiCorp upgrades until HashiCorp has rotated its signing credentials.
+      - dependency-name: "hashicorp/*"
     groups:
       actions:
         patterns: ["*"]
@@ -30,6 +33,11 @@ updates:
       - /bootstrap/state-backend
     schedule:
       interval: monthly
+    # Paused for HCSEC-2026-64 (HashiCorp CI incident): HashiCorp asks users
+    # to avoid automated upgrades of Terraform and providers until it has
+    # rotated its signing credentials. The lock files keep CI on the provider
+    # builds we already have. Remove this line once the advisory is resolved.
+    open-pull-requests-limit: 0
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]

@@ -9,7 +9,7 @@ Terraform for IPNI-owned config in the shared Cloudflare account
 | `inbrowser.dev/` | Staging Service Worker Gateway zone |
 | `load-balancing/` | Account-level load balancer pools and health monitors used by both zones |
 | `notifications/` | Cloudflare Notifications (alerts) for the gateway, sent to Slack and email |
-| `ipni.io-public-utilities/` | The `ipni.io` zone in *IPFS Public Utilities*, moved from *Alex@ipfs.io's Account*: the zone, every DNS record (including the IPNI monitoring hostnames, see [ipni/infra](https://github.com/ipni/infra) `docs/03-monitoring.md`), its Origin and Configuration Rules and changed settings, and the `ipni-cidstats` Pages project (the `cidstats` site) |
+| `ipni.io-public-utilities/` | The `ipni.io` zone in *IPFS Public Utilities*, moved from *Alex@ipfs.io's Account*: the zone, every DNS record (including the IPNI monitoring hostnames, see [ipni/infra](https://github.com/ipni/infra) `docs/03-monitoring.md`), its Origin and Configuration Rules and changed settings, the `ipni-cidstats` Pages project (the `cidstats` site), and the indexers' CAR mirror: the `ipni-carmirror` R2 bucket, public on `carmirror.ipni.io` |
 | `cid.contact-public-utilities/` | The `cid.contact` zone in *IPFS Public Utilities*, where it is moving from *Alex@ipfs.io's Account*: the zone, every DNS record, its changed settings, and the `filecoin-redirect` Pages project (as `ipni-filecoin-redirect`; its custom domains move at the cutover, see `pages.tf`), mirrored from the old account. Pending until the nameservers at Squarespace change; until then, change a record in both places |
 | `modules/swg-zone/` | Shared zone config: DNS, zone settings, rulesets, load balancers, Pages custom domain, health check |
 | `scripts/export.sh` | Read-only export of a live zone into `scripts/generated/` (git-ignored) |
@@ -27,12 +27,12 @@ Terraform for IPNI-owned config in the shared Cloudflare account
 
 **Don't change these zones, pools or alerts in the Cloudflare dashboard.**
 Everything managed here is labelled "Managed by Terraform" there. A dashboard
-edit is reported to #ipni-alerts by the nightly drift check and blocks the
+edit is reported to #ipni-deployments by the nightly drift check and blocks the
 next apply until it's synced into the code.
 
 **You don't need any credentials to make a change.** Edit the code on a branch,
 open a PR, read the plan CI posts on it, and merge (or turn on auto-merge).
-Merging applies it, and the result is posted to #ipni-alerts. See
+Merging applies it, and the result is posted to #ipni-deployments. See
 [Common changes](#common-changes) below.
 
 Planning locally is optional. Only ever run `plan` locally; the state is
@@ -114,7 +114,7 @@ has one (`local.managed_by`), so it's labelled in the dashboard too.
 
 ### When Cloudflare differs from the code (drift)
 
-You'll see it as a :warning: post in #ipni-alerts from the nightly check, or
+You'll see it as a :warning: post in #ipni-deployments from the nightly check, or
 as an apply that stopped after a merge. Someone changed Cloudflare outside
 this repo. Then either:
 
@@ -277,8 +277,8 @@ must still match. A direct push to `main` applies nothing.
    *IPFS Public Utilities* account and the `inbrowser.link` / `inbrowser.dev` /
    `ipni.io` / `cid.contact` zones:
    - read-only for plans: Account Load Balancing: Monitors and Pools, Notifications,
-     Cloudflare Pages; Zone, DNS, Load Balancers, Health Checks, Zone Settings,
-     Zone WAF, Cache Rules, Config Rules, Origin Rules, SSL and Certificates: **Read**
+     Cloudflare Pages, Workers R2 Storage; Zone, DNS, Load Balancers, Health Checks,
+     Zone Settings, Zone WAF, Cache Rules, Config Rules, Origin Rules, SSL and Certificates: **Read**
    - the same permissions with **Edit** for applies
 3. **Repository settings** (Settings → Secrets and variables → Actions):
    - secrets `AWS_ROLE_TERRAFORM_CLOUDFLARE_PLAN` and
@@ -289,7 +289,9 @@ must still match. A direct push to `main` applies nothing.
      (`TakGN byo nymd`)
    - secrets `CLOUDFLARE_API_TOKEN_READ` (read-only token),
      `CLOUDFLARE_API_TOKEN` (edit token), `SWG_ALERTS_SLACK_WEBHOOK_URL`
-     (Slack incoming webhook), `RAINBOW_ORIGINS`, `SWG_ALERT_EMAILS`,
+     (Slack incoming webhook to #ipni-alerts, for the gateway alerts),
+     `DEPLOYMENTS_SLACK_WEBHOOK_URL` (Slack incoming webhook to
+     #ipni-deployments, for CI's apply and drift posts), `RAINBOW_ORIGINS`, `SWG_ALERT_EMAILS`,
      `IPNI_IO_ADDRESSES` and `CID_CONTACT_ADDRESSES` (one-line JSON; the last
      two are `{"<hostname>": ["<address>", ...]}` for every A record in
      `ipni.io-public-utilities/dns.tf` and `cid.contact-public-utilities/dns.tf`). Put every secret in the 1Password note too (see the
