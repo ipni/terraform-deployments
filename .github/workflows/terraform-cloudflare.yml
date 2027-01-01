@@ -188,7 +188,7 @@ jobs:
           echo "$TF_SHA256  $f" | sha256sum -c -
           unzip -q "$f" terraform -d terraform-bin
           echo "$RUNNER_TEMP/terraform-bin" >> "$GITHUB_PATH"
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_TERRAFORM_CLOUDFLARE_PLAN }}
           aws-region: ${{ env.AWS_REGION }}
@@ -413,7 +413,7 @@ jobs:
           echo "$TF_SHA256  $f" | sha256sum -c -
           unzip -q "$f" terraform -d terraform-bin
           echo "$RUNNER_TEMP/terraform-bin" >> "$GITHUB_PATH"
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_TERRAFORM_CLOUDFLARE_APPLY }}
           aws-region: ${{ env.AWS_REGION }}
